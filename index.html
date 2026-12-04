@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELCM Attendance Stats</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="navbar">
+    <svg class="logo-box">
+      <circle cx="32" cy="32" r="30" fill="#111111" stroke="#d4af37" stroke-width="3"/>
+      <path d="M32 12 L42 26 L36 26 L36 48 L28 48 L28 26 L22 26 Z" fill="#d4af37"/>
+      <path d="M16 34 Q32 22 48 34" stroke="#f5c518" stroke-width="3" fill="none"/>
+    </svg>
+      <div class="brand-text">
+        <span class="brand-title">ELCM</span>
+        <span class="brand-subtitle">Eagle Lion Church Ministry</span>
+      </div>
+    </div>
+
+    <button class="menu-toggle" id="menu-togle" aial-label="navigation menu" aria-expanded="false">
+      ☰
+    </button>
+
+   <nav class="nav-links" id="navLinks">
+      <a href="about.html" target="_blank" rel="noopener noreferrer">About Us</a>
+      <a href="records.html" target="_blank" rel="noopener noreferrer">Attendance Records</a>
+      <a href="#support">Support Us</a>
+      <a href="#help">Help</a>
+    </nav>
+  </header>
+  <main class="main-grid">
+    <!-- Card 1: Real-Time Service Status & Live Counter -->
+     <section class="card status-card"></section>
+     <h1>ELCM Sunday Service Attendance</h1>
+     <p class="church-meta">ESt. 2020&bull; Ayigya - Kumasi,Ghana</p>
+
+     <div class="live-clock-box"></div>
+     <p><strong>Current Time:</strong><span id="liveClock">--:--:--</span></p>
+     <p><strong>Active Service Window:</strong><span id="service status">Checking Schedule....</span></p>
+     <p class="live-count">
+      Live Registering Members : <strong id="LiveCount">0</strong>
+     </p>
+    </div>
+
+    <div class="schedule-list">
+      <h2>Sunday Service Registration Opening Windows</h2>
+      <ul>
+        <li><strong>Service 1 (6:00 AM - 8:00 AM):</strong> Opens at 5:55AM &bull; Closes 6:10AM</li>
+        <li><strong>Service 2 (8:00 AM - 10:00 AM):</strong> Opens at 7:55AM &bull; Closes 8:10AM</li>
+        <li><strong>Service 3 (10:00 AM - 12:00 PM):</strong> Opens at 9:55AM &bull; Closes 10:10AM</li>
+      </ul>
+    </div>
+
+    <!--Demo Checkbox FOr Test in at Any Hour-->
+    <div class="demo-box">
+      <input type="checkbox" id="demoMode"/>
+      <label for="demoMode">Enable Test Mode(Bypass real-time window for grading/testing)</label>
+    </div>
+  </section>
+
+  <!-- Card 2: Member Attendance Sign-In Form-->
+   <section class="car form-card">
+    <h2>Member Check-In</h2>
+    <p>Please Enter Credentials Under 15mins For Attendance Verification</p>
+    
+    <form id="attendanceForm" novalidate>
+      <div class="form-group"></label>
+        <div for="form-group">
+          <label for="FullName">Full Name</label>
+          <input
+          type="text"
+          id="FullName"
+          name="fullname"
+          placeholder="e.g Isaac Kwame Frimpong"
+          required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="PhonePassword>">Phone No.</label>
+          <input
+          type="password"
+          id="PhonePassword"
+          inputmode="tel"
+          placeholder="Enter your phone Number"
+          required
+          />
+
+         </div>
+          <button type="submit" class="promt-box"> Sign In</button>
+          </form>
+
+          <div id="PromptMessage" class="prompt-box" role="status" aria-live="polite"></div>
+          </section>
+
+          <!-- Card 3: Support Us -->
+           <section class="card info-card" id="support">
+            <h2>Support Us</h2>
+            <p>
+              Partner with <strong> Eagle Lion Church Ministry</strong> in Ayigya -Kumasi as we Impact ang grow our Community since 2020.</p>
+            <p><strong>Church Offering &amp; Welfare Line:</strong> +233 243 049 550</p>
+           </section>
+           <!-- Card 4: Help -->
+            <section class="card info-card" id =help>
+              <h2>Help &amp; Check-In Guide</h2>
+              <p>
+                Registration opens <strong>5 minutes before</strong> each service
+                starts and closes
+                <strong>10 minutes after</strong> the service begins. Use your registered Phone Number
+                as your  password.
+              </p>
+            </section>
+            </main>
+
+            <footer class="site-footer">
+              <p>
+                Want to view monthly stats and your attendance percentage?
+              </p>
+              <a href="records.html" class="footer-link"> Go To Attendance Record Page &rarr;</a> 
+              <p class="copyright">&copy; 2020-2026 Eagle Lion Church Ministry &bull; Ayigya - Kumasi, Ghana</p>
+            </footer>
+<script src="script.js"></script>
+
+        
+
+</body>
+</html>

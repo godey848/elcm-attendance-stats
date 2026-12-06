@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELCM Attendance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo box" >
+      <img
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23111111' stroke='%23d4af37' stroke-width='3'/><path d='M32 12 L42 26 L36 26 L36 48 L28 48 L28 26 L22 26 Z' fill='%23d4af37'/><path d='M16 34 Q32 22 48 34' stroke='%23f5c518' stroke-width='3' fill='none'/></svg>"
+        alt="Eagle Lion Church Ministry gold emblem"
+        width="44"
+        height="44"
+      />
+      <div class="brand text">
+        <span class="brand title">ELCM</span>
+        <span class="brand-subtitle">Eagle Lion Church Ministry</span>
+      </div>
+    </div>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+    ☰
+    </button>
+
+    <nav class="nav-links" id="navlinks">
+      <a href="index.html">Home Check-In</a>
+      <a href="about.html" target="_blank" rel="noopener noreferrer">About Us</a>
+      <a href="records.html" class="active">Attendance Records</a>
+      <a href="index.html#support">Support Us</a>
+      <a href="index.html#help">Help</a>
+    </nav>
+  </header>
+
+  <main class="main-grid">
+<!-- Card 1: Monthly Filter & Individual Attendance Percentage-->
+ <section class="card filter-card">
+  <h1>ELCM Attendance</h1>
+  <p class="church-meta">Monthly Service Breakdown &amp; Member Attendance Rate </p>
+
+  <div class="filter-controls">
+<div>
+  <label for="MonthFilter">Filter by Month</label>
+  <select id="MonthFilter" name="MonthFilter">
+    <option value="January">January 2026</option>
+    <option value="February">February 2026</option>
+    <option value="March">March 2026</option>
+    <option value="April">April 2026</option>
+    <option value="May">May 2026</option>
+      <option value="June">June 2026</option>
+            <option value="July">July 2026</option>
+            <option value="August">August 2026</option>
+            <option value="September">September 2026</option>
+            <option value="October">October 2026</option>
+            <option value="November">November 2026</option>
+            <option value="December">December 2026</option>      
+  </select>
+</div>
+
+<div class="form-group">
+  <label for="MemberSearch">Member <strong>Full</strong> Name</label>
+  <input type="text"
+  id="MemberSearch"
+  name="MemberSearch"
+  placeholder="Auto-fills after sign "
+ /> 
+</div>
+  </div>
+
+  <div class="percentage-box" id="MemberStatsBox">
+    <h2>Individual Attendance Percentage</h2>
+    <p><strong>Member:</strong> <span id="StatsMemberName">No member selected yet</span></p>
+    <p><strong>Services Attended (<span id="StatMonthLabel">December</span>):</strong> <span id="StatFraction">0/4 Sundays</span></p>
+    <p class="percentage-highlight">
+      Attendance Rate: <strong id="StatPercentage">0%</strong>
+    </p>
+  </div>
+ </section>
+
+ <!-- Card 2: Weekly Attendance Breakdown for the selected Month -->
+  <section class="card table-card">
+    <h2>Weekly Attendance Summary (<span id="TableMonthTitle">December 2026</span>)</h2>
+    <p>Attendance recorded across all three Sunday services for each week of the selected month.</p>
+
+    <div class="table-wrapper">
+      <table class="attendance-table">
+        <thead>
+          <tr>
+            <th>Week</th>
+            <th>Service 1 (6-8 AM)</th>
+            <th>Service 2 (8-10 Am)</th>
+            <th>Service 3 (10 AM-12 PM)</th>
+            <th>Weekly Total</th>
+          </tr>
+        </thead>
+        <tbody id="weeklyTableBody">
+        <tr>
+          <td>Week 1</td>
+          <td>42</td>
+          <td>68</td>
+          <td>55</td>
+          <td><strong>165</strong></td>
+          </tr>
+          <tr>
+            <td>Week 2</td>
+            <td>45</td>
+            <td>70</td>
+            <td>58</td>
+            <td><strong>173</strong></td>
+          </tr>
+
+          <tr>
+            <td>Week 3</td>
+            <td>48</td>
+            <td>72</td>
+            <td>60</td>
+            <td><strong>180</strong></td>
+          </tr>
+
+          <tr>
+            <td>Week 4</td>
+            <td>50</td>
+            <td>75</td>
+            <td>62</td>
+            <td><strong>187</strong></td>
+          </tr>
+          </tbody>
+      </table>
+    </div>
+  </section>
+  </main>
+
+  <footer site-footer>
+    <p>Need to Sign In for today's service</p>
+    <a href="index.html" class="footer-link">&larr; Back to Check-In Page</a>
+    <p class="copyright">&copy; 2020-2026 Eagle Lion Church Ministry &bull; Ayigya - Kumasi, Ghana</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+/* ==== CSS Variables: Black & Gold Palette ==== */
+:root {
+   --bg-primary: #0a0a0c;
+  --bg-secondary: #141418;
+  --bg-tertiary: #1d1d24;
+  --gold-primary: #d4af37;
+  --gold-light: #f3d060;
+  --gold-dim: rgba(212, 175, 55, 0.25);
+  --text-primary: #f5f5f7;
+  --text-muted: #a1a1aa;
+  --status-open: #22c55e;
+  --status-closed: #ef4444;
+  --radius: 10px;
+}
+
+/* ===== Global Reset & Base ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==== FLexbox Navigation Bar ===== */
+.navbar {
+  display: flex;
+  justify-content : space-between;
+  align-items:center;
+flex-wrap: wrap;
+gap:1rem;
+background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--gold-dim);
+  padding: 0.9rem 2rem; 
+  position: sticky;
+  top: 0;
+  z-index:1000;
+}
+
+.brand-text{
+  display:flex;
+  flex-direction:column;
+     display: flex;
+      align-items: center; 
+      gap: 0.75rem;
+}
+
+.brand-title{
+  color: var(--gold-primary);
+  font-size: 1.2rem;
+  font-weight:800;
+  letter-spacing: 1.5px;
+  line-height:1.1;
+}
+
+.brand-subtitle{
+  color: var(--text-muted);
+  font-size:0.78rem;
+}
+
+.navbar nav ul,
+.nav-links{
+  display:flex;
+  align-items:center;
+  list-style:none;
+  gap:1.5rem;
+}
+
+.navbar a{
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding:0.4rem 0.75rem;
+border-radius: 6px;
+  transition:color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar a:hover,
+.navbar a.active{
+  color: var(--gold-light);
+  background-color: rgba(212, 175, 55, 0.25);
+}
+
+/* ===== CSS Grid Main Layout ===== */
+.main-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap:1.5rem;
+  width:100%;
+  max-width:1200px;
+  margin:2rem auto;
+  padding:0 1rem;
+  flex: 1;
+}
+
+.full-width{
+  grid-column: 1 / -1;
+}
+
+/* ===== Cards & Live Clock Box ====*/
+.card,
+.live-clock-box,
+.main-grid> section,
+.main-grid> article {
+  background-color: var(--bg-secondary);
+  border: 1pxx solid var(--gold-dim);
+  padding:1.5rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.live-clock-box{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap:0.5rem;
+  border-left: 4px solid var(--gold-primary);
+}
+
+#live-clock,
+.clock-display{
+  font-size:1.85cm;
+  font-weight:700;
+  color: var(--gold-light);
+  font-variant-numeric: tabular-nums;
+}
+
+h1,h2,h3{
+  color: var(--gold-primary);
+  margin-bottom: 0.75cm;
+}
+
+p{
+  color: var(--text-muted);
+  margin-bottom:0.75rem;
+}
+
+/* ===== Status Badges ==== */
+.status-badge{
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius:999px;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing : 0.5px;
+}
+
+.status-open {
+  background-color: rgba(34, 197, 94, 0.15);
+  color: var(--status-open);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.status-closed {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--status-closed);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+/* ===== Check-In Forms & Controls ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+
+button,
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+  color: #0a0a0c;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+button:hover,
+.btn-gold:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== Records Stats & Attendance Table ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat-card {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--gold-dim);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--gold-light);
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+th {
+  background-color: var(--bg-tertiary);
+  color: var(--gold-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+tr:hover td {
+  background-color: rgba(212, 175, 55, 0.05);
+}
+
+/* ===== Footer ===== */
+footer {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--gold-dim);
+  text-align: center;
+  padding: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: auto;
+}
+
+/* ===== Mobile Responsiveness ===== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .navbar nav ul,
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .main-grid {
+    grid-template-columns: 1fr;
+    padding: 0 1rem;
+    margin: 1.25rem auto;
+  }
+  
+}

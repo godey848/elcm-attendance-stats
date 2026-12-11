@@ -3,7 +3,7 @@
    Transparent Grid Cards & Bottom-Reveal Footer)
    ========================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
 
 :root {
   --bg-primary: #090d16;
@@ -41,7 +41,7 @@ html {
 }
 
 body {
-  font-family: "Roboto", sans-serif;
+  font-family: "Inter", sans-serif;
   background-color: var(--bg-primary);
   background-size: cover;
   background-position: center;
@@ -55,6 +55,11 @@ body {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
+input,
+select,
+button {
+  font-family: "Inter", sans-serif;
+}
 input,
 select,
 button {

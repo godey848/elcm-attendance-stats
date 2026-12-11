@@ -13,6 +13,8 @@ const SERVICE_WINDOWS = [
 
 document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
+  initActiveTabIndicator();
+  initScrollFooter();
   initLiveClock();
   updateScheduleAndCounter();
   setInterval(updateScheduleAndCounter, 1000);
@@ -36,7 +38,63 @@ function initMobileNav() {
   });
 }
 
-/* ---------- 2. LIVE DIGITAL CLOCK ---------- */
+/* ---------- 2. AUTOMATIC ACTIVE TAB & SECTION INDICATOR ---------- */
+function initActiveTabIndicator() {
+  const navLinks = document.querySelectorAll("#nav-menu a:not(.nav-pill-btn)");
+  if (!navLinks.length) return;
+
+  const setActiveLink = () => {
+    const currentFile = window.location.pathname.split("/").pop() || "index.html";
+    const currentHash = window.location.hash;
+
+    navLinks.forEach((link) => {
+      link.classList.remove("active");
+      link.removeAttribute("aria-current");
+
+      const href = link.getAttribute("href") || "";
+      const [linkFile, linkHash] = href.split("#");
+      const targetFile = linkFile || "index.html";
+
+      if (targetFile === currentFile) {
+        if (currentHash && linkHash === currentHash.slice(1)) {
+          link.classList.add("active");
+          link.setAttribute("aria-current", "page");
+        } else if (!currentHash && !linkHash) {
+          link.classList.add("active");
+          link.setAttribute("aria-current", "page");
+        }
+      }
+    });
+  };
+
+  setActiveLink();
+  window.addEventListener("hashchange", setActiveLink);
+}
+
+/* ---------- 3. FOOTER REVEAL NEAR BOTTOM OF PAGE ---------- */
+function initScrollFooter() {
+  const footer = document.querySelector(".site-footer");
+  if (!footer) return;
+
+  const checkFooterVisibility = () => {
+    const scrollBottom = window.innerHeight + Math.ceil(window.scrollY);
+    const pageHeight = document.documentElement.scrollHeight;
+    const threshold = 140; // Reveals within 140px of the bottom (or immediately on short pages)
+
+    if (pageHeight - scrollBottom <= threshold) {
+      footer.classList.add("visible");
+    } else {
+      footer.classList.remove("visible");
+    }
+  };
+
+  checkFooterVisibility();
+  window.addEventListener("load", checkFooterVisibility);
+  window.addEventListener("scroll", checkFooterVisibility, { passive: true });
+  window.addEventListener("resize", checkFooterVisibility);
+}
+
+/* ---------- 4. LIVE DIGITAL CLOCK ---------- */
 function initLiveClock() {
   const timeEl = document.getElementById("current-time");
   if (!timeEl) return;
@@ -54,7 +112,7 @@ function initLiveClock() {
   setInterval(updateClock, 1000);
 }
 
-/* ---------- 3. SERVICE WINDOWS, TEST MODE & LIVE COUNTER ---------- */
+/* ---------- 5. SERVICE WINDOWS, TEST MODE & LIVE COUNTER ---------- */
 function getActiveWindow(now = new Date()) {
   const isSunday = now.getDay() === 0;
   if (!isSunday) return null;
@@ -78,7 +136,6 @@ function updateScheduleAndCounter() {
   const todayISO = now.toISOString().split("T")[0];
   const records = getRecords();
 
-  // Update Live Registering Members count for today
   if (liveCountEl) {
     const todayCount = records.filter((r) => r.date === todayISO).length;
     liveCountEl.textContent = todayCount;
@@ -91,23 +148,23 @@ function updateScheduleAndCounter() {
 
   if (isTestMode) {
     windowEl.textContent = "Test Mode Enabled — All Service Windows Open";
-    windowEl.style.color = "#22c55e";
+    windowEl.style.color = "#34d399";
     if (submitBtn) submitBtn.disabled = false;
   } else if (activeWin) {
     windowEl.textContent = `OPEN — ${activeWin.label}`;
-    windowEl.style.color = "#22c55e";
+    windowEl.style.color = "#34d399";
     if (serviceSelect && !serviceSelect.dataset.userChanged) {
       serviceSelect.value = activeWin.name;
     }
     if (submitBtn) submitBtn.disabled = false;
   } else {
     windowEl.textContent = "Closed (Enable Test Mode to register outside Sunday hours)";
-    windowEl.style.color = "#eab308";
+    windowEl.style.color = "#fbbf24";
     if (submitBtn) submitBtn.disabled = true;
   }
 }
 
-/* ---------- 4. LOCALSTORAGE HELPERS ---------- */
+/* ---------- 6. LOCALSTORAGE HELPERS ---------- */
 function getRecords() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -120,7 +177,7 @@ function saveRecords(records) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
 }
 
-/* ---------- 5. CHECK-IN FORM HANDLER ---------- */
+/* ---------- 7. CHECK-IN FORM HANDLER ---------- */
 function initCheckInForm() {
   const form = document.getElementById("checkin-form");
   const serviceSelect = document.getElementById("service-select");
@@ -196,7 +253,7 @@ function showFeedback(el, msg, type) {
   el.className = `feedback-msg ${type}`;
 }
 
-/* ---------- 6. RECORDS PAGE FILTER & STATS (records.html) ---------- */
+/* ---------- 8. RECORDS PAGE FILTER & STATS (records.html) ---------- */
 function initRecordsPage() {
   const monthInput = document.getElementById("filter-month");
   const searchInput = document.getElementById("search-member");
@@ -249,6 +306,8 @@ function initRecordsPage() {
           )
           .join("")
       : `<tr><td colspan="5" class="empty-state">No attendance records found.</td></tr>`;
+
+    window.dispatchEvent(new Event("scroll"));
   };
 
   if (monthInput) monthInput.addEventListener("change", render);

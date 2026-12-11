@@ -1,354 +1,414 @@
 /* =========================================================
-   EAGLE LION CHURCH MINISTRY — ATTENDANCE LOGIC (script.js)
+   ELCM — Sunday Service Attendance & UI Controller
+   Synchronized with index.html, about.html, records.html
    ========================================================= */
 
-const STORAGE_KEY = "elcm_attendance_records";
-
-// Sunday Registration Windows (minutes from midnight)
-const SERVICE_WINDOWS = [
-  { name: "Service 1", openMin: 5 * 60 + 55, closeMin: 6 * 60 + 10, label: "Service 1 (5:55 AM - 6:10 AM)" },
-  { name: "Service 2", openMin: 7 * 60 + 55, closeMin: 8 * 60 + 10, label: "Service 2 (7:55 AM - 8:10 AM)" },
-  { name: "Service 3", openMin: 9 * 60 + 55, closeMin: 10 * 60 + 10, label: "Service 3 (9:55 AM - 10:10 AM)" }
-];
-
 document.addEventListener("DOMContentLoaded", () => {
-  initMobileNav();
-  initActiveTabIndicator();
-  initScrollFooter();
-  initLiveClock();
-  updateScheduleAndCounter();
-  setInterval(updateScheduleAndCounter, 1000);
+  const STORAGE_KEY = "elcm_attendance_records_v1";
 
-  if (document.getElementById("checkin-form")) {
-    initCheckInForm();
-  }
-  if (document.getElementById("records-tbody")) {
-    initRecordsPage();
-  }
-});
-
-/* ---------- 1. MOBILE HAMBURGER MENU ---------- */
-function initMobileNav() {
-  const toggleBtn = document.getElementById("menu-toggle");
-  const navMenu = document.getElementById("nav-menu");
-  if (!toggleBtn || !navMenu) return;
-
-  toggleBtn.addEventListener("click", () => {
-    navMenu.classList.toggle("open");
-  });
-}
-
-/* ---------- 2. AUTOMATIC ACTIVE TAB & SECTION INDICATOR ---------- */
-function initActiveTabIndicator() {
-  const navLinks = document.querySelectorAll("#nav-menu a:not(.nav-pill-btn)");
-  if (!navLinks.length) return;
-
-  const setActiveLink = () => {
-    const currentFile = window.location.pathname.split("/").pop() || "index.html";
-    const currentHash = window.location.hash;
-
-    navLinks.forEach((link) => {
-      link.classList.remove("active");
-      link.removeAttribute("aria-current");
-
-      const href = link.getAttribute("href") || "";
-      const [linkFile, linkHash] = href.split("#");
-      const targetFile = linkFile || "index.html";
-
-      if (targetFile === currentFile) {
-        if (currentHash && linkHash === currentHash.slice(1)) {
-          link.classList.add("active");
-          link.setAttribute("aria-current", "page");
-        } else if (!currentHash && !linkHash) {
-          link.classList.add("active");
-          link.setAttribute("aria-current", "page");
-        }
-      }
-    });
-  };
-
-  setActiveLink();
-  window.addEventListener("hashchange", setActiveLink);
-}
-
-/* ---------- 3. FOOTER REVEAL NEAR BOTTOM OF PAGE ---------- */
-function initScrollFooter() {
-  const footer = document.querySelector(".site-footer");
-  if (!footer) return;
-
-  const checkFooterVisibility = () => {
-    const scrollBottom = window.innerHeight + Math.ceil(window.scrollY);
-    const pageHeight = document.documentElement.scrollHeight;
-    const threshold = 140; // Reveals within 140px of the bottom (or immediately on short pages)
-
-    if (pageHeight - scrollBottom <= threshold) {
-      footer.classList.add("visible");
-    } else {
-      footer.classList.remove("visible");
+  // Sunday registration windows (in minutes from midnight)
+  const SERVICE_WINDOWS = [
+    {
+      name: "Service 1 (6:00 AM - 8:00 AM)",
+      shortLabel: "Service 1",
+      startMinutes: 5 * 60 + 55, // 5:55 AM (355)
+      endMinutes: 6 * 60 + 10    // 6:10 AM (370)
+    },
+    {
+      name: "Service 2 (8:00 AM - 10:00 AM)",
+      shortLabel: "Service 2",
+      startMinutes: 7 * 60 + 55, // 7:55 AM (475)
+      endMinutes: 8 * 60 + 10    // 8:10 AM (490)
+    },
+    {
+      name: "Service 3 (10:00 AM - 12:00 PM)",
+      shortLabel: "Service 3",
+      startMinutes: 9 * 60 + 55, // 9:55 AM (595)
+      endMinutes: 10 * 60 + 10   // 10:10 AM (610)
     }
-  };
+  ];
 
-  checkFooterVisibility();
-  window.addEventListener("load", checkFooterVisibility);
-  window.addEventListener("scroll", checkFooterVisibility, { passive: true });
-  window.addEventListener("resize", checkFooterVisibility);
-}
+  // ---------- STORAGE HELPERS ----------
+  function getRecords() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (error) {
+      console.error("Failed to read attendance records:", error);
+      return [];
+    }
+  }
 
-/* ---------- 4. LIVE DIGITAL CLOCK ---------- */
-function initLiveClock() {
-  const timeEl = document.getElementById("current-time");
-  if (!timeEl) return;
+  function saveRecords(records) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  }
 
-  const updateClock = () => {
+  function padZero(num) {
+    return String(num).padStart(2, "0");
+  }
+
+  function getIsoDate(dateObj) {
+    return `${dateObj.getFullYear()}-${padZero(dateObj.getMonth() + 1)}-${padZero(dateObj.getDate())}`;
+  }
+
+  function getActiveSundayWindow(now) {
+    const isSunday = now.getDay() === 0;
+    if (!isSunday) return null;
+
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+    return (
+      SERVICE_WINDOWS.find(
+        (win) => currentMinutes >= win.startMinutes && currentMinutes <= win.endMinutes
+      ) || null
+    );
+  }
+
+  // ---------- 1. BOTTOM-REVEAL FOOTER (ALL PAGES) ----------
+  const siteFooter = document.getElementById("site-footer");
+
+  function updateFooterVisibility() {
+    if (!siteFooter) return;
+    const scrolledToBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    const pageFitsViewport =
+      document.documentElement.scrollHeight <= window.innerHeight + 10;
+
+    if (scrolledToBottom || pageFitsViewport) {
+      siteFooter.classList.add("visible");
+    } else {
+      siteFooter.classList.remove("visible");
+    }
+  }
+
+  window.addEventListener("scroll", updateFooterVisibility, { passive: true });
+  window.addEventListener("resize", updateFooterVisibility);
+  updateFooterVisibility();
+
+  // ---------- 2. LIVE CLOCK & CHECK-IN LOGIC (index.html) ----------
+  const liveClockEl = document.getElementById("live-clock");
+  const liveDateEl = document.getElementById("live-date");
+  const serviceStatusEl = document.getElementById("service-status");
+  const testModeCheckbox = document.getElementById("test-mode");
+  const checkinForm = document.getElementById("checkin-form");
+  const memberNameInput = document.getElementById("member-name");
+  const memberPhoneInput = document.getElementById("member-phone");
+  const memberServiceSelect = document.getElementById("member-service");
+  const formMessageEl = document.getElementById("form-message");
+
+  function updateClockAndStatus() {
+    if (!liveClockEl || !liveDateEl || !serviceStatusEl) return;
+
     const now = new Date();
-    timeEl.textContent = now.toLocaleTimeString([], {
+    liveClockEl.textContent = now.toLocaleTimeString("en-US", {
       hour: "2-digit",
       minute: "2-digit",
-      second: "2-digit"
+      second: "2-digit",
+      hour12: true
     });
-  };
 
-  updateClock();
-  setInterval(updateClock, 1000);
-}
+    liveDateEl.textContent = now.toLocaleDateString("en-US", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
 
-/* ---------- 5. SERVICE WINDOWS, TEST MODE & LIVE COUNTER ---------- */
-function getActiveWindow(now = new Date()) {
-  const isSunday = now.getDay() === 0;
-  if (!isSunday) return null;
+    const isTestMode = testModeCheckbox && testModeCheckbox.checked;
+    const activeWindow = getActiveSundayWindow(now);
 
-  const currentMinutes = now.getHours() * 60 + now.getMinutes();
-  return (
-    SERVICE_WINDOWS.find(
-      (win) => currentMinutes >= win.openMin && currentMinutes <= win.closeMin
-    ) || null
-  );
-}
+    serviceStatusEl.classList.remove("open", "closed");
 
-function updateScheduleAndCounter() {
-  const windowEl = document.getElementById("active-window");
-  const liveCountEl = document.getElementById("live-count");
-  const testModeBox = document.getElementById("test-mode");
-  const serviceSelect = document.getElementById("service-select");
-  const submitBtn = document.getElementById("submit-btn");
+    if (isTestMode) {
+      serviceStatusEl.textContent = "Test Mode Active — All Services Open";
+      serviceStatusEl.classList.add("open");
+    } else if (activeWindow) {
+      serviceStatusEl.textContent = `Open Now: ${activeWindow.shortLabel} Registration`;
+      serviceStatusEl.classList.add("open");
 
-  const now = new Date();
-  const todayISO = now.toISOString().split("T")[0];
-  const records = getRecords();
-
-  if (liveCountEl) {
-    const todayCount = records.filter((r) => r.date === todayISO).length;
-    liveCountEl.textContent = todayCount;
-  }
-
-  if (!windowEl) return;
-
-  const isTestMode = testModeBox ? testModeBox.checked : false;
-  const activeWin = getActiveWindow(now);
-
-  if (isTestMode) {
-    windowEl.textContent = "Test Mode Enabled — All Service Windows Open";
-    windowEl.style.color = "#34d399";
-    if (submitBtn) submitBtn.disabled = false;
-  } else if (activeWin) {
-    windowEl.textContent = `OPEN — ${activeWin.label}`;
-    windowEl.style.color = "#34d399";
-    if (serviceSelect && !serviceSelect.dataset.userChanged) {
-      serviceSelect.value = activeWin.name;
+      if (memberServiceSelect && !memberServiceSelect.value) {
+        memberServiceSelect.value = activeWindow.name;
+      }
+    } else {
+      serviceStatusEl.textContent = "Registration Closed (Opens Sunday 5:55 AM)";
+      serviceStatusEl.classList.add("closed");
     }
-    if (submitBtn) submitBtn.disabled = false;
-  } else {
-    windowEl.textContent = "Closed (Enable Test Mode to register outside Sunday hours)";
-    windowEl.style.color = "#fbbf24";
-    if (submitBtn) submitBtn.disabled = true;
   }
-}
 
-/* ---------- 6. LOCALSTORAGE HELPERS ---------- */
-function getRecords() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-  } catch {
-    return [];
+  if (liveClockEl) {
+    updateClockAndStatus();
+    setInterval(updateClockAndStatus, 1000);
   }
-}
 
-function saveRecords(records) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-}
-
-/* ---------- 7. CHECK-IN FORM HANDLER ---------- */
-function initCheckInForm() {
-  const form = document.getElementById("checkin-form");
-  const serviceSelect = document.getElementById("service-select");
-  const testModeBox = document.getElementById("test-mode");
-  const feedback = document.getElementById("feedback-msg");
-
-  if (serviceSelect) {
-    serviceSelect.addEventListener("change", () => {
-      serviceSelect.dataset.userChanged = "true";
+  if (testModeCheckbox) {
+    testModeCheckbox.addEventListener("change", () => {
+      updateClockAndStatus();
+      if (formMessageEl) {
+        formMessageEl.textContent = "";
+        formMessageEl.className = "form-feedback";
+      }
     });
   }
 
-  if (testModeBox) {
-    testModeBox.addEventListener("change", updateScheduleAndCounter);
+  function showFormFeedback(message, type) {
+    if (!formMessageEl) return;
+    formMessageEl.textContent = message;
+    formMessageEl.className = `form-feedback ${type}`;
   }
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+  if (checkinForm) {
+    checkinForm.addEventListener("submit", (event) => {
+      event.preventDefault();
 
-    const isTestMode = testModeBox ? testModeBox.checked : false;
-    const activeWin = getActiveWindow(new Date());
+      const fullName = memberNameInput.value.trim();
+      const rawPhone = memberPhoneInput.value.trim();
+      const normalizedPhone = rawPhone.replace(/\s+/g, "");
+      const selectedService = memberServiceSelect.value;
 
-    if (!isTestMode && !activeWin) {
-      showFeedback(feedback, "Registration window is closed. Enable Test Mode to test check-ins.", "error");
-      return;
-    }
+      if (!fullName || fullName.length < 2) {
+        showFormFeedback("Please enter your full name.", "error");
+        memberNameInput.focus();
+        return;
+      }
 
-    const fullName = document.getElementById("member-name").value.trim();
-    const phone = document.getElementById("member-phone").value.trim();
-    const service = serviceSelect.value;
+      if (!normalizedPhone || !/^\+?\d{7,15}$/.test(normalizedPhone)) {
+        showFormFeedback("Please enter a valid phone number (e.g., 024 000 0000).", "error");
+        memberPhoneInput.focus();
+        return;
+      }
 
-    if (!fullName || !phone) {
-      showFeedback(feedback, "Please enter both your full name and phone number.", "error");
-      return;
-    }
+      if (!selectedService) {
+        showFormFeedback("Please select a Sunday service.", "error");
+        memberServiceSelect.focus();
+        return;
+      }
 
-    const now = new Date();
-    const dateISO = now.toISOString().split("T")[0];
-    const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    const records = getRecords();
+      const now = new Date();
+      const isTestMode = testModeCheckbox && testModeCheckbox.checked;
+      const activeWindow = getActiveSundayWindow(now);
 
-    const duplicate = records.some(
-      (r) =>
-        r.phone.toLowerCase() === phone.toLowerCase() &&
-        r.service === service &&
-        r.date === dateISO
-    );
+      if (!isTestMode) {
+        if (!activeWindow) {
+          showFormFeedback(
+            "Check-in is currently closed. Enable Test Mode below to test outside Sunday service windows.",
+            "error"
+          );
+          return;
+        }
 
-    if (duplicate) {
-      showFeedback(feedback, `${fullName} is already registered for ${service} today.`, "error");
-      return;
-    }
+        if (activeWindow.name !== selectedService) {
+          showFormFeedback(
+            `Only ${activeWindow.name} is open right now.`,
+            "error"
+          );
+          return;
+        }
+      }
 
-    records.unshift({
-      id: `ELCM-${Date.now().toString().slice(-5)}`,
-      name: fullName,
-      phone,
-      service,
-      date: dateISO,
-      time: timeStr
+      const todayIso = getIsoDate(now);
+      const monthCode = padZero(now.getMonth() + 1);
+      const formattedDate = now.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
+      const formattedTime = now.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+
+      const records = getRecords();
+      const alreadyCheckedIn = records.some(
+        (rec) =>
+          rec.isoDate === todayIso &&
+          rec.service === selectedService &&
+          rec.phone.replace(/\s+/g, "") === normalizedPhone
+      );
+
+      if (alreadyCheckedIn) {
+        showFormFeedback(
+          `${fullName} is already checked in for ${selectedService} today.`,
+          "error"
+        );
+        return;
+      }
+
+      const newRecord = {
+        id: Date.now(),
+        name: fullName,
+        phone: rawPhone,
+        service: selectedService,
+        isoDate: todayIso,
+        month: monthCode,
+        date: formattedDate,
+        time: formattedTime
+      };
+
+      records.unshift(newRecord);
+      saveRecords(records);
+
+      checkinForm.reset();
+      showFormFeedback(
+        `Check-in confirmed for ${fullName} — ${selectedService} at ${formattedTime}.`,
+        "success"
+      );
+      updateFooterVisibility();
     });
-
-    saveRecords(records);
-    updateScheduleAndCounter();
-    showFeedback(feedback, `Checked in: ${fullName} (${service}) at ${timeStr}.`, "success");
-    form.reset();
-  });
-}
-
-function showFeedback(el, msg, type) {
-  if (!el) return;
-  el.textContent = msg;
-  el.className = `feedback-msg ${type}`;
-}
-
-/* ---------- 8. RECORDS PAGE FILTER & STATS (records.html) ---------- */
-function initRecordsPage() {
-  const monthInput = document.getElementById("filter-month");
-  const searchInput = document.getElementById("search-member");
-  const exportBtn = document.getElementById("export-csv");
-
-  if (monthInput && !monthInput.value) {
-    monthInput.value = new Date().toISOString().slice(0, 7);
   }
 
-  const render = () => {
-    const selectedMonth = monthInput ? monthInput.value : "";
+  // ---------- 3. ATTENDANCE RECORDS & FILTERS (records.html) ----------
+  const recordsTbody = document.getElementById("records-tbody");
+  const emptyStateEl = document.getElementById("empty-state");
+  const searchInput = document.getElementById("search-input");
+  const filterServiceSelect = document.getElementById("filter-service");
+  const filterMonthSelect = document.getElementById("filter-month");
+  const exportCsvBtn = document.getElementById("export-csv-btn");
+  const clearRecordsBtn = document.getElementById("clear-records-btn");
+
+  const totalRecordsEl = document.getElementById("total-records");
+  const service1CountEl = document.getElementById("service1-count");
+  const service2CountEl = document.getElementById("service2-count");
+  const service3CountEl = document.getElementById("service3-count");
+  const attendanceRateEl = document.getElementById("attendance-rate");
+
+  function getFilteredRecords() {
+    const allRecords = getRecords();
     const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
-    const filtered = getRecords().filter((rec) => {
-      const matchMonth = !selectedMonth || rec.date.startsWith(selectedMonth);
-      const matchQuery =
+    const serviceFilter = filterServiceSelect ? filterServiceSelect.value : "all";
+    const monthFilter = filterMonthSelect ? filterMonthSelect.value : "all";
+
+    return allRecords.filter((rec) => {
+      const matchesSearch =
         !query ||
         rec.name.toLowerCase().includes(query) ||
-        rec.phone.toLowerCase().includes(query) ||
-        rec.id.toLowerCase().includes(query);
-      return matchMonth && matchQuery;
+        rec.phone.toLowerCase().includes(query);
+
+      const matchesService =
+        serviceFilter === "all" || rec.service === serviceFilter;
+
+      const recMonth = rec.month || (rec.isoDate ? rec.isoDate.slice(5, 7) : "");
+      const matchesMonth = monthFilter === "all" || recMonth === monthFilter;
+
+      return matchesSearch && matchesService && matchesMonth;
+    });
+  }
+
+  function renderRecordsPage() {
+    if (!recordsTbody) return;
+
+    const allRecords = getRecords();
+    const filteredRecords = getFilteredRecords();
+
+    // Update Summary Metric Cards
+    const s1 = filteredRecords.filter((r) => r.service.startsWith("Service 1")).length;
+    const s2 = filteredRecords.filter((r) => r.service.startsWith("Service 2")).length;
+    const s3 = filteredRecords.filter((r) => r.service.startsWith("Service 3")).length;
+
+    const sharePercent =
+      allRecords.length > 0
+        ? Math.round((filteredRecords.length / allRecords.length) * 100)
+        : 0;
+
+    if (totalRecordsEl) totalRecordsEl.textContent = filteredRecords.length;
+    if (service1CountEl) service1CountEl.textContent = s1;
+    if (service2CountEl) service2CountEl.textContent = s2;
+    if (service3CountEl) service3CountEl.textContent = s3;
+    if (attendanceRateEl) attendanceRateEl.textContent = `${sharePercent}%`;
+
+    // Render Table Rows Safely
+    recordsTbody.innerHTML = "";
+
+    if (filteredRecords.length === 0) {
+      if (emptyStateEl) emptyStateEl.style.display = "block";
+      updateFooterVisibility();
+      return;
+    }
+
+    if (emptyStateEl) emptyStateEl.style.display = "none";
+
+    filteredRecords.forEach((rec, index) => {
+      const row = document.createElement("tr");
+
+      const cells = [
+        index + 1,
+        rec.name,
+        rec.phone,
+        rec.service,
+        rec.date,
+        rec.time
+      ];
+
+      cells.forEach((value) => {
+        const td = document.createElement("td");
+        td.textContent = value;
+        row.appendChild(td);
+      });
+
+      recordsTbody.appendChild(row);
     });
 
-    const totalEl = document.getElementById("stat-total");
-    const membersEl = document.getElementById("stat-members");
-    const rateEl = document.getElementById("stat-percentage");
-
-    const uniqueMembers = new Set(filtered.map((r) => r.phone.toLowerCase())).size;
-    const sundays = countSundaysInMonth(selectedMonth);
-    const pct =
-      uniqueMembers > 0 ? Math.min(100, Math.round((filtered.length / (uniqueMembers * sundays)) * 100)) : 0;
-
-    if (totalEl) totalEl.textContent = filtered.length;
-    if (membersEl) membersEl.textContent = uniqueMembers;
-    if (rateEl) rateEl.textContent = `${pct}%`;
-
-    const tbody = document.getElementById("records-tbody");
-    if (!tbody) return;
-
-    tbody.innerHTML = filtered.length
-      ? filtered
-          .map(
-            (r) => `
-          <tr>
-            <td><strong>${escapeHTML(r.id)}</strong></td>
-            <td>${escapeHTML(r.name)}</td>
-            <td>${escapeHTML(r.phone)}</td>
-            <td>${escapeHTML(r.service)}</td>
-            <td>${escapeHTML(r.date)} at ${escapeHTML(r.time)}</td>
-          </tr>`
-          )
-          .join("")
-      : `<tr><td colspan="5" class="empty-state">No attendance records found.</td></tr>`;
-
-    window.dispatchEvent(new Event("scroll"));
-  };
-
-  if (monthInput) monthInput.addEventListener("change", render);
-  if (searchInput) searchInput.addEventListener("input", render);
-  if (exportBtn) exportBtn.addEventListener("click", () => exportRecordsCSV(getRecords()));
-
-  render();
-}
-
-function countSundaysInMonth(yearMonth) {
-  if (!yearMonth) return 4;
-  const [year, month] = yearMonth.split("-").map(Number);
-  const days = new Date(year, month, 0).getDate();
-  let sundays = 0;
-  for (let d = 1; d <= days; d++) {
-    if (new Date(year, month - 1, d).getDay() === 0) sundays++;
+    updateFooterVisibility();
   }
-  return sundays || 4;
-}
 
-function escapeHTML(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+  if (recordsTbody) {
+    renderRecordsPage();
 
-function exportRecordsCSV(records) {
-  if (!records.length) return;
-  const headers = ["Record ID", "Member Name", "Phone", "Service", "Date", "Time"];
-  const rows = records.map((r) => [r.id, r.name, r.phone, r.service, r.date, r.time]);
-  const csv = [headers, ...rows]
-    .map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
-    .join("\n");
+    if (searchInput) searchInput.addEventListener("input", renderRecordsPage);
+    if (filterServiceSelect) filterServiceSelect.addEventListener("change", renderRecordsPage);
+    if (filterMonthSelect) filterMonthSelect.addEventListener("change", renderRecordsPage);
 
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `elcm-attendance-${new Date().toISOString().slice(0, 10)}.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
+    if (exportCsvBtn) {
+      exportCsvBtn.addEventListener("click", () => {
+        const rows = getFilteredRecords();
+        if (rows.length === 0) {
+          alert("No attendance records available to export.");
+          return;
+        }
+
+        const headers = ["#", "Member Name", "Phone Number", "Sunday Service", "Date", "Check-In Time"];
+        const csvLines = [
+          headers.join(","),
+          ...rows.map((rec, idx) =>
+            [
+              idx + 1,
+              `"${rec.name.replace(/"/g, '""')}"`,
+              `"${rec.phone.replace(/"/g, '""')}"`,
+              `"${rec.service.replace(/"/g, '""')}"`,
+              `"${rec.date.replace(/"/g, '""')}"`,
+              `"${rec.time.replace(/"/g, '""')}"`
+            ].join(",")
+          )
+        ];
+
+        const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const downloadUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = downloadUrl;
+        link.download = `ELCM_Attendance_${getIsoDate(new Date())}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(downloadUrl);
+      });
+    }
+
+    if (clearRecordsBtn) {
+      clearRecordsBtn.addEventListener("click", () => {
+        const records = getRecords();
+        if (records.length === 0) {
+          alert("There are no attendance records to clear.");
+          return;
+        }
+
+        const confirmed = confirm(
+          "Are you sure you want to delete all saved Sunday attendance records?"
+        );
+        if (confirmed) {
+          localStorage.removeItem(STORAGE_KEY);
+          renderRecordsPage();
+        }
+      });
+    }
+  }
+});

@@ -6,91 +6,95 @@
   <title>ELCM — About, Support &amp; Help</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body style="background-image: linear-gradient(rgba(9, 13, 22, 0.76), rgba(9, 13, 22, 0.86)), url('CCC-Salt-City-Images_2.jpg');">
+
+  <!-- Top Navigation Header -->
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand">
-        <span class="brand-badge" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="19" x2="12" y2="5"></line>
-            <polyline points="5 12 12 5 19 12"></polyline>
-          </svg>
-        </span>
-        <div>
+        <span class="brand-icon">&uarr;</span>
+        <span class="brand-text">
           <span class="brand-title">ELCM</span>
-          <small class="brand-sub">Eagle Lion Church Ministry</small>
-        </div>
+          <span class="brand-subtitle">Eagle Lion Church Ministry</span>
+        </span>
       </a>
 
-      <button class="hamburger" id="menu-toggle" aria-label="Toggle Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav>
-        <ul class="nav-links" id="nav-menu">
-          <li><a href="index.html">Check-In</a></li>
-          <li><a href="about.html" class="active">About Us</a></li>
-          <li><a href="records.html">Attendance Records</a></li>
-          <li><a href="about.html#support">Support Us</a></li>
-          <li><a href="about.html#help">Help</a></li>
-        </ul>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Check-In</a>
+        <a href="about.html" class="nav-link active">About Us</a>
+        <a href="records.html" class="nav-link">Attendance Records</a>
+        <a href="#support" class="nav-link">Support Us</a>
+        <a href="#help" class="nav-link">Help</a>
+        <a href="https://ccckumasi.org" target="_blank" rel="noopener noreferrer" class="main-portal-btn">Main Page &#8599;</a>
       </nav>
     </div>
   </header>
 
+  <!-- Main Content -->
   <main class="container">
-    <h1 class="section-title">About Eagle Lion Church Ministry (ELCM)</h1>
+    <h1 class="page-heading">About Eagle Lion Church Ministry (ELCM)</h1>
 
+    <!-- 3-Column Ministry Grid -->
     <div class="about-grid">
-      <section class="card" id="about">
+      <section class="card">
         <h2 class="section-title">Our Ministry</h2>
         <p>
-          Founded in 2020 in <strong>Ayigya - Kumasi, Ghana</strong>, Eagle Lion Church Ministry
-          is dedicated to raising disciples grounded in faith, leadership, and community service.
+          Founded in 2020 in <strong>Ayigya - Kumasi, Ghana</strong>, Eagle Lion Church Ministry is dedicated to
+          raising disciples grounded in faith, leadership, and community service.
         </p>
         <p>
-          Our digital attendance tracker streamlines Sunday check-ins across all three worship
-          services while helping pastoral teams follow up with members consistently.
+          Our digital attendance tracker streamlines Sunday check-ins across all three worship services while
+          helping pastoral teams follow up with members consistently.
         </p>
       </section>
 
       <section class="card">
         <h2 class="section-title">Sunday Service Schedule</h2>
-        <ul>
-          <li><strong>Service 1:</strong> 6:00 AM – 8:00 AM (Check-in: 5:55 AM – 6:10 AM)</li>
-          <li><strong>Service 2:</strong> 8:00 AM – 10:00 AM (Check-in: 7:55 AM – 8:10 AM)</li>
-          <li><strong>Service 3:</strong> 10:00 AM – 12:00 PM (Check-in: 9:55 AM – 10:10 AM)</li>
+        <ul class="about-list">
+          <li><strong>Service 1:</strong> 6:00 AM &ndash; 8:00 AM (Check-in: 5:55 AM &ndash; 6:10 AM)</li>
+          <li><strong>Service 2:</strong> 8:00 AM &ndash; 10:00 AM (Check-in: 7:55 AM &ndash; 8:10 AM)</li>
+          <li><strong>Service 3:</strong> 10:00 AM &ndash; 12:00 PM (Check-in: 9:55 AM &ndash; 10:10 AM)</li>
         </ul>
       </section>
 
       <section class="card" id="support">
         <h2 class="section-title">Support Us</h2>
         <p>
-          Partner with Eagle Lion Church Ministry to support youth outreach, welfare programs, and
-          campus evangelism in Kumasi.
+          Partner with Eagle Lion Church Ministry to support youth outreach, welfare programs, and campus
+          evangelism in Kumasi.
         </p>
-        <ul>
-          <li><strong>Location:</strong> Ayigya, Kumasi – Ashanti Region, Ghana</li>
+        <ul class="about-list">
+          <li><strong>Location:</strong> Ayigya, Kumasi &ndash; Ashanti Region, Ghana</li>
           <li><strong>Ministry Desk:</strong> Available every Sunday after each service</li>
         </ul>
       </section>
-
-      <section class="card" id="help">
-        <h2 class="section-title">Attendance System Help</h2>
-        <ul>
-          <li><strong>Normal Sunday Check-In:</strong> Arrive during the 15-minute registration window, enter your full name and phone number, and click <em>Register Attendance</em>.</li>
-          <li><strong>Testing Outside Sunday:</strong> Tick <em>Enable Test Mode</em> on the Check-In page to unlock the form anytime.</li>
-          <li><strong>Viewing Reports:</strong> Open <em>Attendance Records</em> to filter by month, search members, or export a CSV sheet.</li>
-        </ul>
-      </section>
     </div>
+
+    <!-- Lower Attendance System Help Section -->
+    <section class="card help-section" id="help">
+      <h2 class="section-title">Attendance System Help</h2>
+      <ul class="about-list">
+        <li>
+          <strong>Normal Sunday Check-In:</strong> Arrive during the active 15-minute registration window for your
+          chosen service, enter your full name and phone number, and confirm your check-in.
+        </li>
+        <li>
+          <strong>Using Test Mode:</strong> Outside Sunday morning service hours, enable the
+          <em>Test Mode</em> checkbox on the Check-In page to test registrations and verify attendance records.
+        </li>
+        <li>
+          <strong>Monthly Attendance Tracking:</strong> Visit the <strong>Attendance Records</strong> tab to search
+          by member name, filter by service or month, and review service participation percentages.
+        </li>
+      </ul>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 <span>Eagle Lion Church Ministry (ELCM)</span> &bull; Ayigya - Kumasi, Ghana</p>
+  <!-- Bottom-Reveal Footer -->
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-content">
+      <span>&copy; 2026 <span class="footer-highlight">Eagle Lion Church Ministry (ELCM)</span> &bull; Ayigya, Kumasi</span>
+      <span>Sunday Worship &bull; Attendance Management System</span>
     </div>
   </footer>
 

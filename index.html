@@ -3,101 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELCM Attendance Stats</title>
+  <title>ELCM — Sunday Service Check-In</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <!-- Sticky Flexbox Header -->
+<body style="background-image: linear-gradient(rgba(9, 13, 22, 0.74), rgba(9, 13, 22, 0.84)), url('CCC-New-Gen-Ministry-1_2.jpg');">
+
+  <!-- Top Navigation Header -->
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand">
-        <span class="brand-badge" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="19" x2="12" y2="5"></line>
-            <polyline points="5 12 12 5 19 12"></polyline>
-          </svg>
-        </span>
-        <div>
+        <span class="brand-icon">&uarr;</span>
+        <span class="brand-text">
           <span class="brand-title">ELCM</span>
-          <small class="brand-sub">Eagle Lion Church Ministry</small>
-        </div>
+          <span class="brand-subtitle">Eagle Lion Church Ministry</span>
+        </span>
       </a>
 
-      <button class="hamburger" id="menu-toggle" aria-label="Toggle Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav>
-        <ul class="nav-links" id="nav-menu">
-          <li><a href="index.html" class="active">Check-In</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="records.html">Attendance Records</a></li>
-          <li><a href="about.html#support">Support Us</a></li>
-          <li><a href="about.html#help">Help</a></li>
-        </ul>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">Check-In</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="records.html" class="nav-link">Attendance Records</a>
+        <a href="about.html#support" class="nav-link">Support Us</a>
+        <a href="about.html#help" class="nav-link">Help</a>
+        <a href="https://ccckumasi.org" target="_blank" rel="noopener noreferrer" class="main-portal-btn">Main Page &#8599;</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <p class="location-tag">Est. 2020 &bull; Ayigya - Kumasi, Ghana</p>
+  <!-- Main Dashboard Grid -->
+  <main class="container home-grid">
+    <h1 class="page-heading">Eagle Lion Church Ministry — Sunday Service Check-In</h1>
 
-    <!-- Live Status Box -->
-    <section class="card status-panel" aria-live="polite">
-      <p><strong>Current Time:</strong> <span id="current-time">--:--:--</span></p>
-      <p><strong>Active Service Window:</strong> <span id="active-window">Checking Schedule....</span></p>
-      <p><strong>Live Registering Members :</strong> <span id="live-count">0</span></p>
+    <!-- ROW 1 (Full Width Top): Live Clock & Active Registration Window Status -->
+    <section class="card clock-card" aria-label="Live Service Clock">
+      <div>
+        <div id="live-clock" class="clock-time">00:00:00 AM</div>
+        <div id="live-date" class="clock-date">Loading Sunday service schedule...</div>
+      </div>
+      <div id="service-status" class="status-badge">Checking active registration window...</div>
     </section>
 
-    <!-- Sunday Service Windows & Test Mode -->
-    <section class="card windows-section">
-      <h2 class="section-title">Sunday Service Registration Opening Windows</h2>
-      <ul class="windows-list">
-        <li><strong>Service 1 (6:00 AM - 8:00 AM):</strong> Opens at 5:55 AM &bull; Closes 6:10 AM</li>
-        <li><strong>Service 2 (8:00 AM - 10:00 AM):</strong> Opens at 7:55 AM &bull; Closes 8:10 AM</li>
-        <li><strong>Service 3 (10:00 AM - 12:00 PM):</strong> Opens at 9:55 AM &bull; Closes 10:10 AM</li>
-      </ul>
-
-      <label class="test-mode-label" for="test-mode">
-        <input type="checkbox" id="test-mode" />
-        <span>Enable Test Mode (Bypass real-time window for grading/testing)</span>
-      </label>
-    </section>
-
-    <!-- Member Attendance Check-In Form -->
+    <!-- ROW 2 (Bottom Left): Member Service Check-In Form -->
     <section class="card checkin-wrapper">
       <h2 class="section-title">Member Service Check-In</h2>
       <form id="checkin-form" novalidate>
         <div class="form-group">
           <label for="member-name">Full Name</label>
-          <input type="text" id="member-name" placeholder="Enter member full name" required />
+          <input type="text" id="member-name" placeholder="Enter your full name" required />
         </div>
 
         <div class="form-group">
           <label for="member-phone">Phone Number</label>
-          <input type="tel" id="member-phone" placeholder="e.g. 024 412 3456" required />
+          <input type="tel" id="member-phone" placeholder="e.g. 024 000 0000" required />
         </div>
 
         <div class="form-group">
-          <label for="service-select">Select Sunday Service</label>
-          <select id="service-select" required>
-            <option value="Service 1">Service 1 (6:00 AM - 8:00 AM)</option>
-            <option value="Service 2">Service 2 (8:00 AM - 10:00 AM)</option>
-            <option value="Service 3">Service 3 (10:00 AM - 12:00 PM)</option>
+          <label for="member-service">Select Sunday Service</label>
+          <select id="member-service" required>
+            <option value="">-- Choose Service --</option>
+            <option value="Service 1 (6:00 AM - 8:00 AM)">Service 1 (6:00 AM - 8:00 AM)</option>
+            <option value="Service 2 (8:00 AM - 10:00 AM)">Service 2 (8:00 AM - 10:00 AM)</option>
+            <option value="Service 3 (10:00 AM - 12:00 PM)">Service 3 (10:00 AM - 12:00 PM)</option>
           </select>
         </div>
 
-        <button type="submit" id="submit-btn" class="btn btn-gold">Register Attendance</button>
-        <div id="feedback-msg" class="feedback-msg" role="status"></div>
+        <button type="submit" class="btn-primary">Confirm Sunday Check-In</button>
+        <p id="form-message" class="form-feedback" role="status"></p>
       </form>
     </section>
+
+    <!-- ROW 2 (Bottom Right): Sunday Service Registration Opening Windows -->
+    <section class="card windows-section">
+      <h2 class="section-title">Sunday Service Registration Opening Windows</h2>
+      <ul class="windows-list">
+        <li><strong>Service 1 (6:00 AM - 8:00 AM):</strong> Opens 5:55 AM &ndash; 6:10 AM</li>
+        <li><strong>Service 2 (8:00 AM - 10:00 AM):</strong> Opens 7:55 AM &ndash; 8:10 AM</li>
+        <li><strong>Service 3 (10:00 AM - 12:00 PM):</strong> Opens 9:55 AM &ndash; 10:10 AM</li>
+      </ul>
+
+      <label class="test-mode-label" for="test-mode">
+        <input type="checkbox" id="test-mode" />
+        <span>Enable Test Mode (Bypass real-time window for grading/demo)</span>
+      </label>
+    </section>
+
+    <!-- ROW 3 (3-Column Ministry Sections matching About Us page) -->
+    <div class="about-grid home-info-grid">
+      <section class="card">
+        <h2 class="section-title">Our Ministry</h2>
+        <p>
+          Founded in 2020 in <strong>Ayigya - Kumasi, Ghana</strong>, Eagle Lion Church Ministry is dedicated to
+          raising disciples grounded in faith, leadership, and community service.
+        </p>
+        <p>
+          Our digital attendance tracker streamlines Sunday check-ins across all three worship services while
+          helping pastoral teams follow up with members consistently.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Support Us</h2>
+        <p>
+          Partner with Eagle Lion Church Ministry to support youth outreach, welfare programs, and campus
+          evangelism in Kumasi.
+        </p>
+        <ul class="about-list">
+          <li><strong>Location:</strong> Ayigya, Kumasi &ndash; Ashanti Region, Ghana</li>
+          <li><strong>Ministry Desk:</strong> Available every Sunday after each service</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Attendance System Help</h2>
+        <ul class="about-list">
+          <li><strong>Normal Sunday Check-In:</strong> Arrive during the 15-minute registration window for your service.</li>
+          <li><strong>Demo &amp; Testing:</strong> Toggle Test Mode above to record sample check-ins anytime.</li>
+          <li><strong>Monthly Reports:</strong> Open <a href="records.html" style="color: #fbbf24; text-decoration: underline;">Attendance Records</a> to filter check-ins by month or service.</li>
+        </ul>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 <span>Eagle Lion Church Ministry (ELCM)</span> &bull; Ayigya - Kumasi, Ghana</p>
+  <!-- Bottom-Reveal Footer -->
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-content">
+      <span>&copy; 2026 <span class="footer-highlight">Eagle Lion Church Ministry (ELCM)</span> &bull; Ayigya, Kumasi</span>
+      <span>Sunday Worship &bull; Attendance Management System</span>
     </div>
   </footer>
 

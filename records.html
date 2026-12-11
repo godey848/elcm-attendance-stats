@@ -3,103 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELCM — Attendance Records</title>
+  <title>ELCM — Sunday Attendance Records</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body style="background-image: linear-gradient(rgba(9, 13, 22, 0.76), rgba(9, 13, 22, 0.86)), url('CCC-Salt-City-Images_2.jpg');">
+
+  <!-- Top Navigation Header -->
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand">
-        <span class="brand-badge" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="19" x2="12" y2="5"></line>
-            <polyline points="5 12 12 5 19 12"></polyline>
-          </svg>
-        </span>
-        <div>
+        <span class="brand-icon">&uarr;</span>
+        <span class="brand-text">
           <span class="brand-title">ELCM</span>
-          <small class="brand-sub">Eagle Lion Church Ministry</small>
-        </div>
+          <span class="brand-subtitle">Eagle Lion Church Ministry</span>
+        </span>
       </a>
 
-      <button class="hamburger" id="menu-toggle" aria-label="Toggle Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav>
-        <ul class="nav-links" id="nav-menu">
-          <li><a href="index.html">Check-In</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="records.html" class="active">Attendance Records</a></li>
-          <li><a href="about.html#support">Support Us</a></li>
-          <li><a href="about.html#help">Help</a></li>
-        </ul>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Check-In</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="records.html" class="nav-link active">Attendance Records</a>
+        <a href="about.html#support" class="nav-link">Support Us</a>
+        <a href="about.html#help" class="nav-link">Help</a>
+        <a href="https://ccckumasi.org" target="_blank" rel="noopener noreferrer" class="main-portal-btn">Main Page &#8599;</a>
       </nav>
     </div>
   </header>
 
+  <!-- Main Content -->
   <main class="container">
-    <h1 class="section-title">Monthly Attendance Records &amp; Analytics</h1>
+    <h1 class="page-heading">Sunday Service Attendance Records</h1>
 
-    <!-- Monthly Summary Stats -->
+    <!-- Monthly & Service Summary Metrics -->
     <section class="stats-grid" aria-label="Attendance Summary">
       <div class="card stat-card">
         <div class="stat-label">Total Check-Ins</div>
-        <div class="stat-value" id="stat-total">0</div>
+        <div id="total-records" class="stat-value">0</div>
       </div>
 
       <div class="card stat-card">
-        <div class="stat-label">Unique Members</div>
-        <div class="stat-value" id="stat-members">0</div>
+        <div class="stat-label">Service 1 (6 AM)</div>
+        <div id="service1-count" class="stat-value">0</div>
       </div>
 
       <div class="card stat-card">
-        <div class="stat-label">Monthly Attendance Rate</div>
-        <div class="stat-value" id="stat-percentage">0%</div>
+        <div class="stat-label">Service 2 (8 AM)</div>
+        <div id="service2-count" class="stat-value">0</div>
+      </div>
+
+      <div class="card stat-card">
+        <div class="stat-label">Service 3 (10 AM)</div>
+        <div id="service3-count" class="stat-value">0</div>
+      </div>
+
+      <div class="card stat-card">
+        <div class="stat-label">Monthly Share</div>
+        <div id="attendance-rate" class="stat-value">0%</div>
       </div>
     </section>
 
-    <!-- Month Filter, Member Search & CSV Export -->
-    <section class="card filter-bar">
-      <div class="form-group">
-        <label for="filter-month">Filter by Month</label>
-        <input type="month" id="filter-month" />
-      </div>
+    <!-- Search & Monthly / Service Filters -->
+    <section class="card">
+      <h2 class="section-title">Filter Attendance Logs</h2>
+      <div class="filter-bar">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="search-input">Search Member</label>
+          <input type="text" id="search-input" placeholder="Search by name or phone number..." />
+        </div>
 
-      <div class="form-group">
-        <label for="search-member">Search Member / Phone / ID</label>
-        <input type="text" id="search-member" placeholder="Type name, phone, or ELCM ID..." />
-      </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="filter-service">Filter by Service</label>
+          <select id="filter-service">
+            <option value="all">All Services</option>
+            <option value="Service 1 (6:00 AM - 8:00 AM)">Service 1 (6:00 AM)</option>
+            <option value="Service 2 (8:00 AM - 10:00 AM)">Service 2 (8:00 AM)</option>
+            <option value="Service 3 (10:00 AM - 12:00 PM)">Service 3 (10:00 AM)</option>
+          </select>
+        </div>
 
-      <button type="button" id="export-csv" class="btn btn-outline">Export CSV</button>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="filter-month">Filter by Month</label>
+          <select id="filter-month">
+            <option value="all">All Months</option>
+            <option value="01">January</option>
+            <option value="02">February</option>
+            <option value="03">March</option>
+            <option value="04">April</option>
+            <option value="05">May</option>
+            <option value="06">June</option>
+            <option value="07">July</option>
+            <option value="08">August</option>
+            <option value="09">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+        </div>
+
+        <div style="display: flex; gap: 0.6rem;">
+          <button type="button" id="export-csv-btn" class="btn-secondary">Export CSV</button>
+          <button type="button" id="clear-records-btn" class="btn-danger">Clear</button>
+        </div>
+      </div>
     </section>
 
-    <!-- Attendance Table -->
-    <section class="table-wrapper">
-      <table class="attendance-table">
-        <thead>
-          <tr>
-            <th>Record ID</th>
-            <th>Member Name</th>
-            <th>Phone Number</th>
-            <th>Service</th>
-            <th>Date &amp; Time</th>
-          </tr>
-        </thead>
-        <tbody id="records-tbody">
-          <tr>
-            <td colspan="5" class="empty-state">Loading attendance records...</td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- Attendance Data Table -->
+    <section class="card" style="margin-top: 1rem;">
+      <h2 class="section-title">Registered Attendees</h2>
+      <div class="table-responsive">
+        <table id="records-table" class="records-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Member Name</th>
+              <th>Phone Number</th>
+              <th>Sunday Service</th>
+              <th>Date</th>
+              <th>Check-In Time</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody"></tbody>
+        </table>
+      </div>
+      <p id="empty-state" class="empty-state">No attendance records found for the selected filter.</p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 <span>Eagle Lion Church Ministry (ELCM)</span> &bull; Ayigya - Kumasi, Ghana</p>
+  <!-- Bottom-Reveal Footer -->
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-content">
+      <span>&copy; 2026 <span class="footer-highlight">Eagle Lion Church Ministry (ELCM)</span> &bull; Ayigya, Kumasi</span>
+      <span>Sunday Worship &bull; Attendance Management System</span>
     </div>
   </footer>
 

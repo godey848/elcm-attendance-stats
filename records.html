@@ -1,140 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ELCM Attendance</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELCM — Attendance Records</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="navbar">
-    <div class="logo box" >
-      <img
-        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23111111' stroke='%23d4af37' stroke-width='3'/><path d='M32 12 L42 26 L36 26 L36 48 L28 48 L28 26 L22 26 Z' fill='%23d4af37'/><path d='M16 34 Q32 22 48 34' stroke='%23f5c518' stroke-width='3' fill='none'/></svg>"
-        alt="Eagle Lion Church Ministry gold emblem"
-        width="44"
-        height="44"
-      />
-      <div class="brand text">
-        <span class="brand title">ELCM</span>
-        <span class="brand-subtitle">Eagle Lion Church Ministry</span>
-      </div>
-    </div>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-    ☰
-    </button>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-title">ELCM</span>
+          <small class="brand-sub">Eagle Lion Church Ministry</small>
+        </div>
+      </a>
 
-    <nav class="nav-links" id="navlinks">
-      <a href="index.html">Home Check-In</a>
-      <a href="about.html" target="_blank" rel="noopener noreferrer">About Us</a>
-      <a href="records.html" class="active">Attendance Records</a>
-      <a href="index.html#support">Support Us</a>
-      <a href="index.html#help">Help</a>
-    </nav>
+      <button class="hamburger" id="menu-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav>
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="index.html">Check-In</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="records.html" class="active">Attendance Records</a></li>
+          <li><a href="about.html#support">Support Us</a></li>
+          <li><a href="about.html#help">Help</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main class="main-grid">
-<!-- Card 1: Monthly Filter & Individual Attendance Percentage-->
- <section class="card filter-card">
-  <h1>ELCM Attendance</h1>
-  <p class="church-meta">Monthly Service Breakdown &amp; Member Attendance Rate </p>
+  <main class="container">
+    <h1 class="section-title">Monthly Attendance Records &amp; Analytics</h1>
 
-  <div class="filter-controls">
-<div>
-  <label for="MonthFilter">Filter by Month</label>
-  <select id="MonthFilter" name="MonthFilter">
-    <option value="January">January 2026</option>
-    <option value="February">February 2026</option>
-    <option value="March">March 2026</option>
-    <option value="April">April 2026</option>
-    <option value="May">May 2026</option>
-      <option value="June">June 2026</option>
-            <option value="July">July 2026</option>
-            <option value="August">August 2026</option>
-            <option value="September">September 2026</option>
-            <option value="October">October 2026</option>
-            <option value="November">November 2026</option>
-            <option value="December">December 2026</option>      
-  </select>
-</div>
+    <!-- Monthly Summary Stats -->
+    <section class="stats-grid" aria-label="Attendance Summary">
+      <div class="card stat-card">
+        <div class="stat-label">Total Check-Ins</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
 
-<div class="form-group">
-  <label for="MemberSearch">Member <strong>Full</strong> Name</label>
-  <input type="text"
-  id="MemberSearch"
-  name="MemberSearch"
-  placeholder="Auto-fills after sign "
- /> 
-</div>
-  </div>
+      <div class="card stat-card">
+        <div class="stat-label">Unique Members</div>
+        <div class="stat-value" id="stat-members">0</div>
+      </div>
 
-  <div class="percentage-box" id="MemberStatsBox">
-    <h2>Individual Attendance Percentage</h2>
-    <p><strong>Member:</strong> <span id="StatsMemberName">No member selected yet</span></p>
-    <p><strong>Services Attended (<span id="StatMonthLabel">December</span>):</strong> <span id="StatFraction">0/4 Sundays</span></p>
-    <p class="percentage-highlight">
-      Attendance Rate: <strong id="StatPercentage">0%</strong>
-    </p>
-  </div>
- </section>
+      <div class="card stat-card">
+        <div class="stat-label">Monthly Attendance Rate</div>
+        <div class="stat-value" id="stat-percentage">0%</div>
+      </div>
+    </section>
 
- <!-- Card 2: Weekly Attendance Breakdown for the selected Month -->
-  <section class="card table-card">
-    <h2>Weekly Attendance Summary (<span id="TableMonthTitle">December 2026</span>)</h2>
-    <p>Attendance recorded across all three Sunday services for each week of the selected month.</p>
+    <!-- Month Filter, Member Search & CSV Export -->
+    <section class="card filter-bar">
+      <div class="form-group">
+        <label for="filter-month">Filter by Month</label>
+        <input type="month" id="filter-month" />
+      </div>
 
-    <div class="table-wrapper">
+      <div class="form-group">
+        <label for="search-member">Search Member / Phone / ID</label>
+        <input type="text" id="search-member" placeholder="Type name, phone, or ELCM ID..." />
+      </div>
+
+      <button type="button" id="export-csv" class="btn btn-outline">Export CSV</button>
+    </section>
+
+    <!-- Attendance Table -->
+    <section class="table-wrapper">
       <table class="attendance-table">
         <thead>
           <tr>
-            <th>Week</th>
-            <th>Service 1 (6-8 AM)</th>
-            <th>Service 2 (8-10 Am)</th>
-            <th>Service 3 (10 AM-12 PM)</th>
-            <th>Weekly Total</th>
+            <th>Record ID</th>
+            <th>Member Name</th>
+            <th>Phone Number</th>
+            <th>Service</th>
+            <th>Date &amp; Time</th>
           </tr>
         </thead>
-        <tbody id="weeklyTableBody">
-        <tr>
-          <td>Week 1</td>
-          <td>42</td>
-          <td>68</td>
-          <td>55</td>
-          <td><strong>165</strong></td>
-          </tr>
+        <tbody id="records-tbody">
           <tr>
-            <td>Week 2</td>
-            <td>45</td>
-            <td>70</td>
-            <td>58</td>
-            <td><strong>173</strong></td>
+            <td colspan="5" class="empty-state">Loading attendance records...</td>
           </tr>
-
-          <tr>
-            <td>Week 3</td>
-            <td>48</td>
-            <td>72</td>
-            <td>60</td>
-            <td><strong>180</strong></td>
-          </tr>
-
-          <tr>
-            <td>Week 4</td>
-            <td>50</td>
-            <td>75</td>
-            <td>62</td>
-            <td><strong>187</strong></td>
-          </tr>
-          </tbody>
+        </tbody>
       </table>
-    </div>
-  </section>
+    </section>
   </main>
 
-  <footer site-footer>
-    <p>Need to Sign In for today's service</p>
-    <a href="index.html" class="footer-link">&larr; Back to Check-In Page</a>
-    <p class="copyright">&copy; 2020-2026 Eagle Lion Church Ministry &bull; Ayigya - Kumasi, Ghana</p>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 <span>Eagle Lion Church Ministry (ELCM)</span> &bull; Ayigya - Kumasi, Ghana</p>
+    </div>
   </footer>
 
   <script src="script.js"></script>

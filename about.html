@@ -1,68 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us | ELCM</title>
-  <link rel="stylesheet" href="style.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELCM — About, Support &amp; Help</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="navbar">
-    <div class="logo-box">
-      <img
-      src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23111111' stroke='%23d4af37' stroke-width='3'/><path d='M32 12 L42 26 L36 26 L36 48 L28 48 L28 26 L22 26 Z' fill='%23d4af37'/><path d='M16 34 Q32 22 48 34' stroke='%23f5c518' stroke-width='3' fill='none'/></svg>"
-        alt="Eagle Lion Church Ministry gold emblem"
-        width="44"
-        height="44"
-      />
-        <div class="brand-text">
-        <span class="brand-title">ELCM</span>
-        <span class="brand-subtitle">Eagle Lion Church Ministry</span>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-title">ELCM</span>
+          <small class="brand-sub">Eagle Lion Church Ministry</small>
         </div>
+      </a>
+
+      <button class="hamburger" id="menu-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav>
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="index.html">Check-In</a></li>
+          <li><a href="about.html" class="active">About Us</a></li>
+          <li><a href="records.html">Attendance Records</a></li>
+          <li><a href="about.html#support">Support Us</a></li>
+          <li><a href="about.html#help">Help</a></li>
+        </ul>
+      </nav>
     </div>
-
-    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-      ☰
-    </button>
-
-    <nav class="nav-links" id="navlinks">
-      <a href="index.html">Home Check-In</a>
-      <a href="about.html" class="active" >About Us</a>
-      <a href="records.html">Attendance Records</a>
-      <a href="index.html#support">Support Us</a>
-      <a href="index.html#help">Help</a>
-    </nav>
   </header>
 
-  <main class="main-grid"> 
-  <article class="card">
-    <h1>About Eagle Lion Church Ministry</h1>
-   <p class="church-meta">Established 2020 &bull; Ayigya - Kumasi, Ghana</p>
-      <p>
-        Eagle Lion Church Ministry (ELCM) was founded in 2020 in Ayigya, Kumasi with a vision to
-        raise believers rooted in faith, service, and community impact.
-      </p>
-      <p>
-        Our digital attendance system helps us welcome every worshipper across our three Sunday
-        services and stay connected with our church family.
-      </p>
-    </article>
-    
-    <section class="card">
-      <h2>Our Sunday Service Schedule</h2>
-      <p>Join us every Sunday at Ayigya - Kumasi for nay o our three worships services:</p>
-      <ul>
-        <li><strong>Service 1:</strong> 6:00 AM - 8:00 AM (Check-in opens at 5:55 AM)</li>
-        <li><strong>Service 2:</strong> 8:00 AM - 10:00 AM (Check-in opens at 7:55 AM)</li>
-        <li><strong>Service 3:</strong> 10:00 AM - 12:00 PM (Check-in opens at 9:55 AM)</li>
-      </ul>
-    </section>
+  <main class="container">
+    <h1 class="section-title">About Eagle Lion Church Ministry (ELCM)</h1>
+
+    <div class="about-grid">
+      <section class="card" id="about">
+        <h2 class="section-title">Our Ministry</h2>
+        <p>
+          Founded in 2020 in <strong>Ayigya - Kumasi, Ghana</strong>, Eagle Lion Church Ministry
+          is dedicated to raising disciples grounded in faith, leadership, and community service.
+        </p>
+        <p>
+          Our digital attendance tracker streamlines Sunday check-ins across all three worship
+          services while helping pastoral teams follow up with members consistently.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Sunday Service Schedule</h2>
+        <ul>
+          <li><strong>Service 1:</strong> 6:00 AM – 8:00 AM (Check-in: 5:55 AM – 6:10 AM)</li>
+          <li><strong>Service 2:</strong> 8:00 AM – 10:00 AM (Check-in: 7:55 AM – 8:10 AM)</li>
+          <li><strong>Service 3:</strong> 10:00 AM – 12:00 PM (Check-in: 9:55 AM – 10:10 AM)</li>
+        </ul>
+      </section>
+
+      <section class="card" id="support">
+        <h2 class="section-title">Support Us</h2>
+        <p>
+          Partner with Eagle Lion Church Ministry to support youth outreach, welfare programs, and
+          campus evangelism in Kumasi.
+        </p>
+        <ul>
+          <li><strong>Location:</strong> Ayigya, Kumasi – Ashanti Region, Ghana</li>
+          <li><strong>Ministry Desk:</strong> Available every Sunday after each service</li>
+        </ul>
+      </section>
+
+      <section class="card" id="help">
+        <h2 class="section-title">Attendance System Help</h2>
+        <ul>
+          <li><strong>Normal Sunday Check-In:</strong> Arrive during the 15-minute registration window, enter your full name and phone number, and click <em>Register Attendance</em>.</li>
+          <li><strong>Testing Outside Sunday:</strong> Tick <em>Enable Test Mode</em> on the Check-In page to unlock the form anytime.</li>
+          <li><strong>Viewing Reports:</strong> Open <em>Attendance Records</em> to filter by month, search members, or export a CSV sheet.</li>
+        </ul>
+      </section>
+    </div>
   </main>
 
-  <footer>
-    <p>Ready to mark your attendance for today's service?</p>
-    <a href="index.html" class="footer-link">&larr; Return to Check-In Page</a>
-    <p class="copyright">&copy; 2020-2026 Eagle Lion Church Ministry &bull; Ayigya - Kumasi, Ghana</p>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 <span>Eagle Lion Church Ministry (ELCM)</span> &bull; Ayigya - Kumasi, Ghana</p>
+    </div>
   </footer>
 
   <script src="script.js"></script>

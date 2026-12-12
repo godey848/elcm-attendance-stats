@@ -684,6 +684,7 @@ section[id] {
   .clock-time {
     font-size: 1.75rem;
   }
+  
 }
 /* ---------- FORCE FIXED HEADER (z-index: 9999) ABOVE BODY (z-index: 1) ---------- */
 html,
@@ -758,4 +759,49 @@ main {
   main {
     padding-top: 5.5rem !important;
   }
+  /* ---------- SMOOTH PAGE TRANSITIONS ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main {
+  animation: pageFadeIn 0.35s ease-out;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+main.page-leaving {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+main {
+  position: relative !important;
+  z-index: 1 !important;
+  padding-top: 9.5rem !important;
+}
+
+section[id] {
+  scroll-margin-top: 10rem !important;
+}
+
+@media (min-width: 1150px) {
+  main {
+    padding-top: 6.25rem !important;
+  }
+
+  section[id] {
+    scroll-margin-top: 6.75rem !important;
+  }
+}
 }

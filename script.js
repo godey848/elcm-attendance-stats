@@ -411,4 +411,60 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   }
+
+  // ---------- SMOOTH PAGE TRANSITIONS ----------
+document.addEventListener("DOMContentLoaded", () => {
+  const mainContent = document.querySelector("main");
+  const pageLinks = document.querySelectorAll('a[href$=".html"], a[href*=".html#"]');
+
+  pageLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const targetUrl = link.getAttribute("href");
+      if (!targetUrl || link.target === "_blank") return;
+
+      const currentFile = window.location.pathname.split("/").pop() || "index.html";
+      const [targetPage, targetHash] = targetUrl.split("#");
+
+      // If clicking a link on the same page, scroll smoothly instead of reloading
+      if (targetPage === currentFile) {
+        if (!targetHash) {
+          event.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        return;
+      }
+
+      // Fade out main content cleanly before opening the next page
+      if (mainContent) {
+        event.preventDefault();
+        mainContent.classList.add("page-leaving");
+        setTimeout(() => {
+          window.location.href = targetUrl;
+        }, 220);
+      }
+    });
+  });
+});
+
+// Ensure page is visible if the user presses the browser Back button
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    const mainContent = document.querySelector("main");
+    if (mainContent) {
+      mainContent.classList.remove("page-leaving");
+    }
+  }
+});
+
+// ---------- AUTO-ADJUST BODY CLEARANCE BELOW FIXED HEADER ----------
+function syncHeaderClearance() {
+  const header = document.querySelector(".site-header");
+  const mainContent = document.querySelector("main");
+  if (header && mainContent) {
+    mainContent.style.setProperty("padding-top", `${header.offsetHeight + 24}px`, "important");
+  }
+}
+
+window.addEventListener("DOMContentLoaded", syncHeaderClearance);
+window.addEventListener("resize", syncHeaderClearance);
 });

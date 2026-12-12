@@ -394,6 +394,55 @@ section[id] {
   color: #ffffff;
 }
 
+/* ---------- SERVICE SELECT DROPDOWN ARROW BUTTON ---------- */
+.select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.select-wrapper select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  padding-right: 3.25rem;
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+.select-arrow-btn {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  bottom: 5px;
+  width: 2.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: var(--gold-accent);
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.select-wrapper:hover .select-arrow-btn,
+.select-wrapper:focus-within .select-arrow-btn {
+  background: var(--gold-accent);
+  color: #090d16;
+}
+
+.select-arrow-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.select-wrapper:focus-within .select-arrow-btn svg {
+  transform: rotate(180deg);
+}
+
 .btn-primary {
   width: 100%;
   padding: 0.8rem 1.25rem;

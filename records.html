@@ -1,142 +1,210 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELCM — Sunday Attendance Records</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/png" href="Your paragraph text.png" />
-<body style="background-image: linear-gradient(rgba(9, 13, 22, 0.76), rgba(9, 13, 22, 0.86)), url('CCC-New-Gen-Ministry-1.jpg');">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ELCM — Sunday Attendance Records</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="Your paragraph text.png" />
+  </head>
+  <body
+    style="
+      background-image:
+        linear-gradient(rgba(9, 13, 22, 0.78), rgba(9, 13, 22, 0.88)),
+        url(&quot;CCC-Salt-City-Images.jpg&quot;);
+    "
+  >
+    <!-- Fixed Blended Navigation Header -->
+    <header class="site-header">
+      <div class="container navbar">
+        <a href="index.html" class="brand">
+          <img
+            src="Your paragraph text.png"
+            alt="ELCM Eagle Lion Logo"
+            class="brand-logo"
+          />
+          <span class="brand-text">
+            <span class="brand-title">ELCM</span>
+            <span class="brand-subtitle">Eagle Lion Church Ministry</span>
+          </span>
+        </a>
 
-  <!-- Top Navigation Header -->
-
-<header class="site-header">
-  <a href="index.html" class="brand">
- <img src="Your paragraph text.png" alt="ELCM Eagle Lion Logo" class="brand-logo" />
-  <span class="brand-text">
-    <span class="brand-title">ELCM</span>
-    <span class="brand-subtitle">Eagle Lion Church Ministry</span>
-  </span>
-</a>
-  <div class="container navbar">
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html" class="nav-link">Check-In</a>
-        <a href="about.html" class="nav-link">About Us</a>
-        <a href="records.html" class="nav-link active">Attendance Records</a>
-        <a href="about.html#support" class="nav-link">Support Us</a>
-        <a href="about.html#help" class="nav-link">Help</a>
-        <a href="https://ccckumasi.org" target="_blank" rel="noopener noreferrer" class="main-portal-btn">Main Page &#8599;</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="container">
-    <h1 class="page-heading">Sunday Service Attendance Records</h1>
-
-    <!-- Monthly & Service Summary Metrics -->
-    <section class="stats-grid" aria-label="Attendance Summary">
-      <div class="card stat-card">
-        <div class="stat-label">Total Check-Ins</div>
-        <div id="total-records" class="stat-value">0</div>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link">Check-In</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="records.html" class="nav-link active">Attendance Records</a>
+          <a href="about.html#support" class="nav-link">Support Us</a>
+          <a href="about.html#help" class="nav-link">Help</a>
+          <a
+            href="https://ccckumasi.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="main-portal-btn"
+            >Main Page &#8599;</a
+          >
+        </nav>
       </div>
+    </header>
 
-      <div class="card stat-card">
-        <div class="stat-label">Service 1 (6 AM)</div>
-        <div id="service1-count" class="stat-value">0</div>
+    <!-- Main Scrolling Content -->
+    <main>
+      <div class="container">
+        <h1 class="page-heading">Sunday Service Attendance Records</h1>
+
+        <!-- Summary Metrics -->
+        <section class="stats-grid" aria-label="Attendance Summary Statistics">
+          <div class="stat-card">
+            <div class="stat-label">Total Check-Ins</div>
+            <div id="totalCheckinsStat" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Service 1 (6 AM)</div>
+            <div id="service1Stat" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Service 2 (8 AM)</div>
+            <div id="service2Stat" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Service 3 (10 AM)</div>
+            <div id="service3Stat" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Monthly Share</div>
+            <div id="monthlyShareStat" class="stat-value">0%</div>
+          </div>
+        </section>
+
+        <!-- Filter Controls -->
+        <section class="card">
+          <h2 class="section-title">Filter Attendance Logs</h2>
+          <div class="filter-bar">
+            <div class="form-group" style="margin-bottom: 0">
+              <label for="searchInput">Search Member</label>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by name or phone number..."
+              />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0">
+              <label for="serviceFilter">Filter by Service</label>
+              <div class="select-wrapper">
+                <select id="serviceFilter">
+                  <option value="all">All Services</option>
+                  <option value="Service 1 (6:00 AM - 8:00 AM)">
+                    Service 1 (6 AM)
+                  </option>
+                  <option value="Service 2 (8:00 AM - 10:00 AM)">
+                    Service 2 (8 AM)
+                  </option>
+                  <option value="Service 3 (10:00 AM - 12:00 PM)">
+                    Service 3 (10 AM)
+                  </option>
+                </select>
+                <span class="select-arrow-btn" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0">
+              <label for="monthFilter">Filter by Month</label>
+              <div class="select-wrapper">
+                <select id="monthFilter">
+                  <option value="all">All Months</option>
+                  <option value="January">January</option>
+                  <option value="February">February</option>
+                  <option value="March">March</option>
+                  <option value="April">April</option>
+                  <option value="May">May</option>
+                  <option value="June">June</option>
+                  <option value="July">July</option>
+                  <option value="August">August</option>
+                  <option value="September">September</option>
+                  <option value="October">October</option>
+                  <option value="November">November</option>
+                  <option value="December">December</option>
+                </select>
+                <span class="select-arrow-btn" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="filter-actions">
+              <button type="button" id="exportCsvBtn" class="btn-secondary">
+                Export CSV
+              </button>
+              <button type="button" id="clearFiltersBtn" class="btn-danger">
+                Clear
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Records Table -->
+        <section class="card">
+          <h2 class="section-title">Registered Attendees</h2>
+          <div class="table-responsive">
+            <table class="records-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Member Name</th>
+                  <th>Phone Number</th>
+                  <th>Sunday Service</th>
+                  <th>Date</th>
+                  <th>Check-In Time</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody"></tbody>
+            </table>
+          </div>
+          <p id="emptyState" class="empty-state">
+            No attendance records found for the selected filter.
+          </p>
+        </section>
       </div>
+    </main>
 
-      <div class="card stat-card">
-        <div class="stat-label">Service 2 (8 AM)</div>
-        <div id="service2-count" class="stat-value">0</div>
+    <!-- Bottom-Reveal Footer -->
+    <footer class="site-footer" id="siteFooter">
+      <div class="container footer-content">
+        <span
+          >&copy; 2026
+          <span class="footer-highlight"
+            >Eagle Lion Church Ministry (ELCM)</span
+          >
+          — Ayigya, Kumasi</span
+        >
+        <span>Sunday Worship &amp; Digital Attendance Portal</span>
       </div>
+    </footer>
 
-      <div class="card stat-card">
-        <div class="stat-label">Service 3 (10 AM)</div>
-        <div id="service3-count" class="stat-value">0</div>
-      </div>
-
-      <div class="card stat-card">
-        <div class="stat-label">Monthly Share</div>
-        <div id="attendance-rate" class="stat-value">0%</div>
-      </div>
-    </section>
-
-    <!-- Search & Monthly / Service Filters -->
-    <section class="card">
-      <h2 class="section-title">Filter Attendance Logs</h2>
-      <div class="filter-bar">
-        <div class="form-group" style="margin-bottom: 0;">
-          <label for="search-input">Search Member</label>
-          <input type="text" id="search-input" placeholder="Search by name or phone number..." />
-        </div>
-
-        <div class="form-group" style="margin-bottom: 0;">
-          <label for="filter-service">Filter by Service</label>
-          <select id="filter-service">
-            <option value="all">All Services</option>
-            <option value="Service 1 (6:00 AM - 8:00 AM)">Service 1 (6:00 AM)</option>
-            <option value="Service 2 (8:00 AM - 10:00 AM)">Service 2 (8:00 AM)</option>
-            <option value="Service 3 (10:00 AM - 12:00 PM)">Service 3 (10:00 AM)</option>
-          </select>
-        </div>
-
-        <div class="form-group" style="margin-bottom: 0;">
-          <label for="filter-month">Filter by Month</label>
-          <select id="filter-month">
-            <option value="all">All Months</option>
-            <option value="01">January</option>
-            <option value="02">February</option>
-            <option value="03">March</option>
-            <option value="04">April</option>
-            <option value="05">May</option>
-            <option value="06">June</option>
-            <option value="07">July</option>
-            <option value="08">August</option>
-            <option value="09">September</option>
-            <option value="10">October</option>
-            <option value="11">November</option>
-            <option value="12">December</option>
-          </select>
-        </div>
-
-        <div style="display: flex; gap: 0.6rem;">
-          <button type="button" id="export-csv-btn" class="btn-secondary">Export CSV</button>
-          <button type="button" id="clear-records-btn" class="btn-danger">Clear</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Attendance Data Table -->
-    <section class="card" style="margin-top: 1rem;">
-      <h2 class="section-title">Registered Attendees</h2>
-      <div class="table-responsive">
-        <table id="records-table" class="records-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Member Name</th>
-              <th>Phone Number</th>
-              <th>Sunday Service</th>
-              <th>Date</th>
-              <th>Check-In Time</th>
-            </tr>
-          </thead>
-          <tbody id="records-tbody"></tbody>
-        </table>
-      </div>
-      <p id="empty-state" class="empty-state">No attendance records found for the selected filter.</p>
-    </section>
-  </main>
-
-  <!-- Bottom-Reveal Footer -->
-  <footer id="site-footer" class="site-footer">
-    <div class="container footer-content">
-      <span>&copy; 2026 <span class="footer-highlight">Eagle Lion Church Ministry (ELCM)</span> &bull; Ayigya, Kumasi</span>
-      <span>Sunday Worship &bull; Attendance Management System</span>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
